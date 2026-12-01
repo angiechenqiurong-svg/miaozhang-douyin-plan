@@ -123,17 +123,15 @@
     });
   }
 
-  // Section 5: Sample script Before vs After switch
-  const scriptBtns = document.querySelectorAll('#scriptSwitch button');
-  const scriptAfter = document.getElementById('scriptAfter');
-  const scriptBefore = document.getElementById('scriptBefore');
-  scriptBtns.forEach((btn) => {
+  // Section 5: 5-sample script tabs switcher
+  const scriptTabBtns = document.querySelectorAll('#scriptTabs button');
+  const scriptPanels = document.querySelectorAll('.script-panel');
+  scriptTabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      scriptBtns.forEach((b) => b.classList.remove('active'));
+      const targetId = btn.dataset.panel;
+      scriptTabBtns.forEach((b) => b.classList.remove('active'));
+      scriptPanels.forEach((p) => p.classList.toggle('is-open', p.id === targetId));
       btn.classList.add('active');
-      const isAfter = btn.dataset.mode === 'after';
-      scriptAfter.style.display = isAfter ? 'block' : 'none';
-      scriptBefore.style.display = isAfter ? 'none' : 'block';
     });
   });
 
