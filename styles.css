@@ -671,8 +671,8 @@ tbody td strong {
 }
 
 .comp-card {
-  display: block;
-  text-decoration: none;
+  display: flex;
+  flex-direction: column;
   color: inherit;
   background: var(--white);
   overflow: hidden;
@@ -681,6 +681,30 @@ tbody td strong {
 
 .comp-card:hover {
   transform: translateY(-3px);
+}
+
+.comp-main-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.comp-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.comp-sub-link {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.comp-sub-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 .comp-thumb {
